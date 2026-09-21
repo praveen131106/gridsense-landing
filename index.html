@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridSense — LT Distribution Monitoring & Feeder Loss Localization</title>
+  <meta name="description" content="GridSense is a low-cost, clamp-on LT distribution line monitoring system helping Indian DISCOM engineers localize feeder losses and catch distribution transformer failures early.">
+  
+  <!-- Open Graph / Social Tags -->
+  <meta property="og:title" content="GridSense — LT Distribution Line Monitoring & Analytics">
+  <meta property="og:description" content="Low-cost clamp-on sensor nodes for Indian DISCOMs to localize feeder losses and monitor distribution transformer health.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Space Grotesk, Inter, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+
+  <!-- FULL-VIEWPORT 3D WEBGL ENGINE BACKGROUND CANVAS -->
+  <canvas id="bg3dCanvas" class="bg-3d-canvas"></canvas>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" aria-label="GridSense Home">
+        <span class="signal-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </span>
+        Grid<span>Sense</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#problem" class="nav-link">Problem</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#why-gridsense" class="nav-link">Why GridSense</a></li>
+          <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+          <li><a href="#who-its-for" class="nav-link">Who It's For</a></li>
+          <li><a href="#impact" class="nav-link">Impact</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-primary">Request a Pilot</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div class="mobile-menu-drawer" id="mobileDrawer">
+    <a href="#problem" class="nav-link mobile-link">Problem</a>
+    <a href="#how-it-works" class="nav-link mobile-link">How It Works</a>
+    <a href="#why-gridsense" class="nav-link mobile-link">Why GridSense</a>
+    <a href="#dashboard" class="nav-link mobile-link">Dashboard</a>
+    <a href="#who-its-for" class="nav-link mobile-link">Who It's For</a>
+    <a href="#impact" class="nav-link mobile-link">Impact</a>
+    <a href="#about" class="nav-link mobile-link">About</a>
+    <a href="#contact" class="nav-link mobile-link">Contact</a>
+    <a href="#contact" class="btn btn-primary mobile-link" style="text-align: center; margin-top: 1rem;">Request a Pilot</a>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="section section-dark blueprint-bg hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill" style="margin-bottom: 1.5rem;">
+            <span class="status-dot active"></span>
+            Prototype stage — open to pilot partners
+          </div>
+          <h1 class="h1">Know Where Your Grid Is Losing Power, Before It Becomes an Outage.</h1>
+          <p class="hero-subheadline">
+            GridSense is a low-cost, clamp-on monitoring system for LT distribution lines. It helps DISCOM engineers localize feeder losses and catch transformer problems early, without a full smart-grid overhaul.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn btn-primary">Request a Pilot</a>
+            <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrapper">
+          <div class="cyan-radial-glow"></div>
+          <div class="hero-svg-card">
+            <!-- Hero SVG pole sensor graphic -->
+            <svg viewBox="0 0 500 380" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+              <!-- Background Grid Texture -->
+              <path d="M0 50H500M0 100H500M0 150H500M0 200H500M0 250H500M0 300H500M0 350H500" stroke="#1E3E68" stroke-width="0.5" stroke-dasharray="2 4"/>
+              <path d="M50 0V380M100 0V380M150 0V380M200 0V380M250 0V380M300 0V380M350 0V380M400 0V380M450 0V380" stroke="#1E3E68" stroke-width="0.5" stroke-dasharray="2 4"/>
+              
+              <!-- Utility Pole Silhouette -->
+              <rect x="115" y="110" width="12" height="230" fill="#0A1930" stroke="#1E3E68" stroke-width="2"/>
+              <!-- Crossarms -->
+              <path d="M80 130H160M90 160H150" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+              <!-- Insulators -->
+              <rect x="85" y="120" width="8" height="10" fill="#334155" rx="1"/>
+              <rect x="117" y="120" width="8" height="10" fill="#334155" rx="1"/>
+              <rect x="149" y="120" width="8" height="10" fill="#334155" rx="1"/>
+
+              <!-- LT Lines -->
+              <path d="M20 120 C 70 125, 90 125, 121 125 C 180 125, 280 122, 480 120" stroke="#475569" stroke-width="3"/>
+              <path d="M20 128 C 70 133, 90 133, 121 133 C 180 133, 280 130, 480 128" stroke="#475569" stroke-width="2"/>
+              <path d="M20 136 C 70 141, 90 141, 121 141 C 180 141, 280 138, 480 136" stroke="#475569" stroke-width="2"/>
+
+              <!-- Clamp-On Sensor Node -->
+              <g transform="translate(190, 115)">
+                <rect x="0" y="0" width="34" height="24" rx="4" fill="#102A4C" stroke="#22D3EE" stroke-width="2"/>
+                <circle cx="17" cy="12" r="4" fill="#22D3EE"/>
+                <!-- Sensor Clamp visual -->
+                <path d="M7 -4 C 7 -8, 27 -8, 27 -4" stroke="#22D3EE" stroke-width="3" fill="none"/>
+                <!-- Label tag -->
+                <rect x="-15" y="-22" width="64" height="15" rx="2" fill="#0A1930" stroke="#1E3E68" stroke-width="1"/>
+                <text x="17" y="-12" fill="#22D3EE" font-family="IBM Plex Mono" font-size="8" font-weight="600" text-anchor="middle">NODE #04</text>
+              </g>
+
+              <!-- Animated Cyan Data Pulse Path to Gateway & Dashboard -->
+              <path d="M207 139 L 207 240 L 330 240 L 330 290 L 410 290" stroke="#22D3EE" stroke-width="2" class="animated-pulse-line"/>
+
+              <!-- Gateway Box near Transformer Base -->
+              <g transform="translate(300, 220)">
+                <rect x="0" y="0" width="45" height="40" rx="3" fill="#102A4C" stroke="#22D3EE" stroke-width="1.5"/>
+                <path d="M8 12 H37 M8 20 H37 M8 28 H24" stroke="#64748B" stroke-width="1.5"/>
+                <circle cx="32" cy="28" r="3" fill="#22D3EE"/>
+                <text x="22.5" y="-6" fill="#94A3B8" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">GATEWAY</text>
+              </g>
+
+              <!-- Dashboard Mini Interface Card -->
+              <g transform="translate(360, 240)">
+                <rect x="0" y="0" width="125" height="95" rx="6" fill="#0A1930" stroke="#22D3EE" stroke-width="1.5"/>
+                <!-- Header -->
+                <rect x="0" y="0" width="125" height="18" rx="5 5 0 0" fill="#102A4C"/>
+                <text x="8" y="13" fill="#22D3EE" font-family="IBM Plex Mono" font-size="8" font-weight="600">FEEDER F-07</text>
+                <circle cx="113" cy="9" r="3" fill="#F59E0B"/>
+                <!-- Waveform / Sparkline -->
+                <path d="M10 45 Q 25 25, 40 45 T 70 45 T 100 30 T 115 50" stroke="#22D3EE" stroke-width="1.5" fill="none"/>
+                <!-- Status readout -->
+                <text x="10" y="70" fill="#94A3B8" font-family="Inter" font-size="8">Loss Zone:</text>
+                <text x="56" y="70" fill="#F59E0B" font-family="IBM Plex Mono" font-size="8" font-weight="600">Section B-C</text>
+                <text x="10" y="84" fill="#94A3B8" font-family="Inter" font-size="8">Status:</text>
+                <text x="45" y="84" fill="#22D3EE" font-family="IBM Plex Mono" font-size="8">Active Pulse</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE PROBLEM SECTION -->
+    <section id="problem" class="section section-light">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="h2">Losses You Can't See Are Losses You Can't Fix</h2>
+          <p>Distribution losses and transformer failures rarely announce themselves — until the outage, the emergency repair, or the year-end loss report.</p>
+        </div>
+
+        <div class="cards-grid-3">
+          <div class="feature-card">
+            <div class="feature-icon-box amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="11"></line>
+                <line x1="11" y1="14" x2="11.01" y2="14"></line>
+              </svg>
+            </div>
+            <h3 class="h3">Untraceable feeder losses</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Electricity is lost across LT feeders every day, but pinpointing where on a multi-kilometer feeder it's happening is still a largely manual, reactive exercise.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="h3">Transformers fail silently</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Overload, phase imbalance, and harmonic distortion often go unnoticed until a distribution transformer has already been damaged.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3 class="h3">Investigation after the fact</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Without section-level field data, engineers are left diagnosing problems only after they've already caused an outage or a loss.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section id="how-it-works" class="section section-dark blueprint-bg">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="h2">From Pole to Dashboard, in Four Steps</h2>
+          <p>GridSense turns a live power grid into a chain of actionable intelligence: power grid, sensor data, loss detection, transformer alert, engineer action.</p>
+        </div>
+
+        <div class="steps-container">
+          <div class="step-card">
+            <span class="step-number">STEP 01</span>
+            <h3 class="h3" style="color: var(--text-light);">Sensor Nodes</h3>
+            <p style="color: var(--text-light-secondary); font-size: 0.925rem;">
+              Compact, clamp-on, self-powered nodes install directly on distribution poles and continuously measure current, voltage/phase, and harmonic signatures.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">STEP 02</span>
+            <h3 class="h3" style="color: var(--text-light);">Gateway</h3>
+            <p style="color: var(--text-light-secondary); font-size: 0.925rem;">
+              A gateway near the distribution transformer collects readings from nearby sensor nodes and relays them onward.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">STEP 03</span>
+            <h3 class="h3" style="color: var(--text-light);">Analytics</h3>
+            <p style="color: var(--text-light-secondary); font-size: 0.925rem;">
+              By comparing readings between adjacent nodes, GridSense's analytics engine narrows down the feeder section where losses are occurring, while continuously watching for transformer overload, phase imbalance, and harmonic abnormalities.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">STEP 04</span>
+            <h3 class="h3" style="color: var(--text-light);">Actionable Alerts</h3>
+            <p style="color: var(--text-light-secondary); font-size: 0.925rem;">
+              Engineers and operations teams get clear, early alerts tied to a specific feeder section or transformer, so problems can be addressed before they escalate.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM VISUALIZATION SECTION (3D INTERACTIVE ENGINE) -->
+    <section class="section section-dark-alt blueprint-bg-dense" id="system-vis">
+      <div class="container">
+        <div class="section-intro">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+            <h2 class="h2" style="margin-bottom: 0;">Your Distribution Network, Finally Visible</h2>
+            <span class="badge-demo" style="background: var(--electric-cyan-dim); color: var(--electric-cyan); border-color: var(--electric-cyan);">INTERACTIVE 3D WEBGL</span>
+          </div>
+          <p>Real-time 3D telemetry schematic of an Indian LT distribution feeder, sensor nodes, and transformer telemetry.</p>
+        </div>
+
+        <!-- 3D WebGL Interactive Inspector Container -->
+        <div class="grid-3d-wrapper">
+          <div id="grid3dContainer" class="grid-3d-canvas-container">
+            <!-- Telemetry Overlay Card -->
+            <div class="hud-telemetry-panel" style="position: absolute; bottom: 1.25rem; left: 1.25rem; z-index: 20;">
+              <div class="hud-panel-header">
+                <span class="hud-panel-title" id="telemetryTitle">TELEMETRY STREAM: NORMAL</span>
+                <span class="hud-status-chip normal" id="telemetryStatus">ACTIVE STREAM</span>
+              </div>
+              <div class="hud-panel-body">
+                <div class="telemetry-stat">
+                  <span class="label">Feeder Section</span>
+                  <span class="value cyan" id="statFeeder">Feeder F-07 (LT 415V)</span>
+                </div>
+                <div class="telemetry-stat">
+                  <span class="label">Current (RMS)</span>
+                  <span class="value">142.8 A</span>
+                </div>
+                <div class="telemetry-stat">
+                  <span class="label">Phase Imbalance</span>
+                  <span class="value amber" id="statImbalance">2.4% (Normal)</span>
+                </div>
+                <div class="telemetry-stat">
+                  <span class="label">Node Battery / Harvest</span>
+                  <span class="value green">Self-Powered (CT Solar)</span>
+                </div>
+              </div>
+              <div class="hud-instructions">
+                💡 Scroll page to fly 3D camera trajectory · Drag to orbit 360° · Click 3D nodes
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caption Strip per directive -->
+        <div class="caption-strip" style="margin-top: 1.5rem;">
+          <span>POWER GRID</span>
+          <span class="caption-arrow">→</span>
+          <span>SENSOR DATA</span>
+          <span class="caption-arrow">→</span>
+          <span>LOSS DETECTION</span>
+          <span class="caption-arrow">→</span>
+          <span>TRANSFORMER ALERT</span>
+          <span class="caption-arrow">→</span>
+          <span>ENGINEER ACTION</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY GRIDSENSE SECTION -->
+    <section id="why-gridsense" class="section section-light">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="h2">Built for Real Indian Distribution Networks</h2>
+          <p>Engineered for rugged field conditions, minimal operational downtime, and low lifecycle costs.</p>
+        </div>
+
+        <div class="cards-grid-5">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <h3 class="h3">Low-cost retrofit deployment</h3>
+            <p style="color: var(--text-muted); font-size: 0.925rem;">
+              Clamp-on installation means no rewiring, no service interruption, and no replacement of existing infrastructure.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="6" y1="11" x2="6" y2="17"></line>
+                <line x1="10" y1="14" x2="10" y2="14.01"></line>
+              </svg>
+            </div>
+            <h3 class="h3">Self-powered nodes</h3>
+            <p style="color: var(--text-muted); font-size: 0.925rem;">
+              Designed to run without external power or frequent maintenance, keeping long-term operating costs low.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="h3">Feeder-section loss localization</h3>
+            <p style="color: var(--text-muted); font-size: 0.925rem;">
+              Narrows the search from an entire feeder to a specific section between two adjacent sensor nodes.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </div>
+            <h3 class="h3">Transformer health monitoring</h3>
+            <p style="color: var(--text-muted); font-size: 0.925rem;">
+              Continuous tracking of load, phase balance, and harmonic quality — the leading indicators of transformer stress.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+            <h3 class="h3">Real-time alerts and analytics</h3>
+            <p style="color: var(--text-muted); font-size: 0.925rem;">
+              Issues surface as they emerge, allowing operations teams to intervene before outages occur.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD PREVIEW SECTION -->
+    <section id="dashboard" class="section section-dark blueprint-bg">
+      <div class="container">
+        <div class="section-intro">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+            <h2 class="h2" style="margin-bottom: 0;">A Clear View of Every Feeder</h2>
+            <span class="badge-demo">DEMO DATA</span>
+          </div>
+          <p>A first look at the monitoring interface — shown here with illustrative demo data.</p>
+        </div>
+
+        <div class="dashboard-frame">
+          <div class="dashboard-header">
+            <div class="dashboard-title-group">
+              <div class="window-dots">
+                <div class="window-dot"></div>
+                <div class="window-dot"></div>
+                <div class="window-dot"></div>
+              </div>
+              <span class="text-mono" style="font-size: 0.85rem; color: var(--electric-cyan); font-weight: 600;">GRIDSENSE OPS CENTER v0.8</span>
+            </div>
+            <span class="text-mono" style="font-size: 0.8rem; color: var(--text-light-muted);">LIVE CONNECTED — SUBSTATION SOUTH-04</span>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Left Panel: Feeder List -->
+            <div class="dash-panel">
+              <div class="dash-panel-title">
+                <span>FEEDER DIRECTORY</span>
+                <span class="text-mono" style="font-size: 0.75rem; color: var(--text-light-muted);">4 FEEDERS</span>
+              </div>
+              <div class="feeder-list">
+                <div class="feeder-item" data-feeder="F-04">
+                  <span>Feeder F-04</span>
+                  <span class="status-tag normal">Normal</span>
+                </div>
+                <div class="feeder-item active" data-feeder="F-07">
+                  <span>Feeder F-07</span>
+                  <span class="status-tag warning">Warning</span>
+                </div>
+                <div class="feeder-item" data-feeder="F-11">
+                  <span>Feeder F-11</span>
+                  <span class="status-tag normal">Normal</span>
+                </div>
+                <div class="feeder-item" data-feeder="F-15">
+                  <span>Feeder F-15</span>
+                  <span class="status-tag critical">Critical</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Panel: Active Line Diagram -->
+            <div class="dash-panel" style="justify-content: space-between;">
+              <div class="dash-panel-title">
+                <span id="activeFeederTitle">FEEDER F-07 DIAGRAM</span>
+                <span class="text-mono" style="font-size: 0.75rem; color: var(--warning-amber);">UNEXPLAINED LOSS DETECTED</span>
+              </div>
+
+              <!-- SVG Interactive Line Schematic -->
+              <div style="width: 100%; padding: 1rem 0;">
+                <svg viewBox="0 0 400 140" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+                  <line x1="30" y1="70" x2="370" y2="70" stroke="#334155" stroke-width="4"/>
+                  
+                  <!-- Normal Section -->
+                  <line x1="30" y1="70" x2="140" y2="70" stroke="#22D3EE" stroke-width="4"/>
+                  <!-- Loss Zone Section B to C -->
+                  <line x1="140" y1="70" x2="260" y2="70" stroke="#F59E0B" stroke-width="6" stroke-dasharray="6 3"/>
+                  <!-- Normal Section C to D -->
+                  <line x1="260" y1="70" x2="370" y2="70" stroke="#22D3EE" stroke-width="4"/>
+
+                  <!-- Node Markers -->
+                  <circle cx="30" cy="70" r="7" fill="#102A4C" stroke="#22D3EE" stroke-width="2"/>
+                  <text x="30" y="95" fill="#CBD5E1" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">Node A</text>
+
+                  <circle cx="140" cy="70" r="8" fill="#102A4C" stroke="#F59E0B" stroke-width="2.5"/>
+                  <text x="140" y="95" fill="#F59E0B" font-family="IBM Plex Mono" font-size="9" font-weight="600" text-anchor="middle">Node B</text>
+
+                  <circle cx="260" cy="70" r="8" fill="#102A4C" stroke="#F59E0B" stroke-width="2.5"/>
+                  <text x="260" y="95" fill="#F59E0B" font-family="IBM Plex Mono" font-size="9" font-weight="600" text-anchor="middle">Node C</text>
+
+                  <circle cx="370" cy="70" r="7" fill="#102A4C" stroke="#22D3EE" stroke-width="2"/>
+                  <text x="370" y="95" fill="#CBD5E1" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">Node D</text>
+
+                  <!-- Suspected Loss Flag Box -->
+                  <rect x="155" y="22" width="90" height="24" rx="4" fill="#0A1930" stroke="#F59E0B" stroke-width="1.5"/>
+                  <text x="200" y="38" fill="#F59E0B" font-family="IBM Plex Mono" font-size="9" font-weight="600" text-anchor="middle">Suspected Loss Zone</text>
+                  <path d="M200 46 L200 58" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="2 2"/>
+                </svg>
+              </div>
+
+              <!-- 7-Day Trend Sparkline Graph -->
+              <div style="border-top: 1px solid var(--navy-border); padding-top: 0.85rem; margin-top: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-light-muted); margin-bottom: 0.4rem;">
+                  <span>7-Day Feeder Current Balance (A)</span>
+                  <span class="text-mono" style="color: var(--electric-cyan);">Delta: 14.2%</span>
+                </div>
+                <svg viewBox="0 0 350 40" fill="none" style="width: 100%; height: 40px;">
+                  <path d="M0 25 Q 50 15, 100 28 T 200 12 T 300 32 T 350 18" stroke="#22D3EE" stroke-width="2" fill="none"/>
+                  <path d="M0 25 Q 50 15, 100 28 T 200 12 T 300 32 T 350 18 L 350 40 L 0 40 Z" fill="url(#cyanGradient)" opacity="0.15"/>
+                  <defs>
+                    <linearGradient id="cyanGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#22D3EE"/>
+                      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Right Panel: Transformer Loading Gauge & Phase Balance -->
+            <div class="dash-panel">
+              <div class="dash-panel-title">
+                <span>TRANSFORMER HEALTH</span>
+                <span class="text-mono" style="font-size: 0.75rem; color: var(--text-light-muted);">DT-014</span>
+              </div>
+              
+              <div style="text-align: center; padding: 0.75rem 0;">
+                <div class="text-mono" style="font-size: 2.25rem; font-weight: 700; color: var(--warning-amber); line-height: 1;">92%</div>
+                <div style="font-size: 0.8rem; color: var(--text-light-muted); margin-top: 0.25rem;">of rated load capacity</div>
+              </div>
+
+              <!-- Phase Balance Meter -->
+              <div style="margin-top: 1rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-light-secondary); margin-bottom: 0.35rem;">
+                  <span>Phase Balance</span>
+                  <span class="text-mono" style="color: var(--warning-amber);">Moderate Imbalance</span>
+                </div>
+                <div style="height: 8px; background: var(--primary-navy); border-radius: 4px; overflow: hidden; display: flex;">
+                  <div style="width: 42%; background: #22D3EE;" title="Phase A"></div>
+                  <div style="width: 35%; background: #F59E0B;" title="Phase B"></div>
+                  <div style="width: 23%; background: #64748B;" title="Phase C"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-light-muted); margin-top: 0.35rem;">
+                  <span>R: 142A</span>
+                  <span>Y: 118A</span>
+                  <span>B: 78A</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid var(--navy-border);">
+                <div style="font-size: 0.8rem; color: var(--text-light-muted);">Harmonic THD (Current):</div>
+                <div class="text-mono" style="font-size: 0.95rem; color: var(--text-light); font-weight: 600;">4.8% (Normal)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Strip: Recent Alerts Feed -->
+          <div class="dash-bottom-strip">
+            <div class="alerts-list">
+              <div class="alert-item critical">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="status-dot" style="background: var(--critical-ember); box-shadow: 0 0 6px var(--critical-ember);"></span>
+                  <span class="text-mono" style="font-weight: 600; color: var(--text-light);">DT-014: Overload risk detected</span>
+                  <span style="color: var(--text-light-secondary); font-size: 0.825rem;">Continuous load > 90% for 3 hours</span>
+                </div>
+                <span class="text-mono" style="color: var(--text-light-muted); font-size: 0.775rem;">2h ago</span>
+              </div>
+
+              <div class="alert-item">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="status-dot" style="background: var(--warning-amber); box-shadow: 0 0 6px var(--warning-amber);"></span>
+                  <span class="text-mono" style="font-weight: 600; color: var(--text-light);">Feeder F-07, Section C: Unexplained loss pattern</span>
+                  <span style="color: var(--text-light-secondary); font-size: 0.825rem;">Delta delta I = 18.4A between Node B and Node C</span>
+                </div>
+                <span class="text-mono" style="color: var(--text-light-muted); font-size: 0.775rem;">5h ago</span>
+              </div>
+
+              <div class="alert-item">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="status-dot" style="background: var(--warning-amber); box-shadow: 0 0 6px var(--warning-amber);"></span>
+                  <span class="text-mono" style="font-weight: 600; color: var(--text-light);">DT-021: Phase imbalance detected</span>
+                  <span style="color: var(--text-light-secondary); font-size: 0.825rem;">Neutral current deviation exceeds safety baseline</span>
+                </div>
+                <span class="text-mono" style="color: var(--text-light-muted); font-size: 0.775rem;">Yesterday</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO IT'S FOR SECTION -->
+    <section id="who-its-for" class="section section-light">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="h2">Built for the People Who Run the Grid</h2>
+          <p>Designed for field practicality, actionable decision-support, and operational speed.</p>
+        </div>
+
+        <div class="cards-grid-3" style="margin-bottom: 2.5rem;">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <polyline points="17 11 19 13 23 9"></polyline>
+              </svg>
+            </div>
+            <h3 class="h3">DISCOM engineers</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Section-level visibility into feeder health and transformer condition, without walking the line.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="h3">Operations and maintenance teams</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Prioritize interventions with early, localized alerts instead of reactive, complaint-driven dispatch.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="h3">Utility decision-makers</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Evaluate loss-reduction and reliability initiatives with clearer, more granular field data.
+            </p>
+          </div>
+        </div>
+
+        <p style="font-size: 1rem; color: var(--text-muted); text-align: left; font-weight: 500;">
+          Supporting note: Also built for private distribution franchisees and industrial campuses running their own internal LT networks.
+        </p>
+      </div>
+    </section>
+
+    <!-- IMPACT SECTION -->
+    <section id="impact" class="section section-dark blueprint-bg">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="h2">What GridSense Is Built to Deliver</h2>
+          <p>Goal-framed outcomes engineered into every layer of the solution.</p>
+        </div>
+
+        <div class="cards-grid-4">
+          <div class="feature-card-dark">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <h3 class="h3">Reduced losses</h3>
+            <p style="color: var(--text-light-secondary); font-size: 0.925rem;">
+              Section-level localization helps engineers prioritize the interventions likely to matter most.
+            </p>
+          </div>
+
+          <div class="feature-card-dark">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3 class="h3">Faster fault investigation</h3>
+            <p style="color: var(--text-light-secondary); font-size: 0.925rem;">
+              Narrow the search from an entire feeder to a specific section between two nodes.
+            </p>
+          </div>
+
+          <div class="feature-card-dark">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 class="h3">Improved transformer reliability</h3>
+            <p style="color: var(--text-light-secondary); font-size: 0.925rem;">
+              Catch overload and imbalance patterns before they escalate into failure.
+            </p>
+          </div>
+
+          <div class="feature-card-dark">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="h3">Better power reliability</h3>
+            <p style="color: var(--text-light-secondary); font-size: 0.925rem;">
+              Fewer unplanned outages for the customers a feeder serves.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section section-light">
+      <div class="container">
+        <div class="section-intro" style="max-width: 800px;">
+          <h2 class="h2">About GridSense</h2>
+          <p style="color: var(--text-dark); line-height: 1.7; font-size: 1.05rem;">
+            GridSense is being built to give India's electricity distribution companies real, granular visibility into their LT networks, turning invisible feeder losses and silent transformer stress into early, actionable signals. The technology is currently at prototype stage, developed with the practical realities of Indian distribution infrastructure in mind: low cost, minimal installation disruption, and rugged, low-maintenance hardware. We're looking to work directly with DISCOMs, franchisees, and industrial campuses through early pilots to refine GridSense for real-world distribution networks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILOT CTA & CONTACT FORM SECTION -->
+    <section id="contact" class="section section-dark blueprint-bg">
+      <div class="container">
+        <div class="section-intro" style="text-align: center; margin-left: auto; margin-right: auto;">
+          <h2 class="h2">Bring GridSense to Your Distribution Network</h2>
+          <p>We're inviting a small number of DISCOMs, franchisees, and industrial campuses to pilot GridSense on live feeders. Tell us about your network and we'll be in touch.</p>
+        </div>
+
+        <div class="pilot-form-container">
+          <form id="pilotForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group" id="groupFullName">
+                <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" class="form-input" placeholder="e.g. Rajesh Kumar" required>
+                <span class="form-error">Please enter your full name.</span>
+              </div>
+
+              <div class="form-group" id="groupOrganization">
+                <label for="organization" class="form-label">Organization / DISCOM <span class="required">*</span></label>
+                <input type="text" id="organization" class="form-input" placeholder="e.g. MSEDCL / TATA Power / Campus" required>
+                <span class="form-error">Please enter your organization or DISCOM.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="designation" class="form-label">Designation / Role</label>
+                <input type="text" id="designation" class="form-input" placeholder="e.g. Executive Engineer (Operations)">
+              </div>
+
+              <div class="form-group" id="groupEmail">
+                <label for="officialEmail" class="form-label">Official Email <span class="required">*</span></label>
+                <input type="email" id="officialEmail" class="form-input" placeholder="name@discom.gov.in" required>
+                <span class="form-error">Please enter a valid official email address.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone (Optional)</label>
+                <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210">
+              </div>
+
+              <div class="form-group">
+                <label for="stateRegion" class="form-label">State / Region</label>
+                <input type="text" id="stateRegion" class="form-input" placeholder="e.g. Maharashtra / West Zone">
+              </div>
+
+              <div class="form-group full-width">
+                <label for="feederDetails" class="form-label">Feeder or Network Details (Optional)</label>
+                <textarea id="feederDetails" class="form-textarea" placeholder="Brief details about feeder voltage, length, transformer count, or specific monitoring objectives..."></textarea>
+              </div>
+
+              <div class="form-group full-width" style="margin-top: 0.5rem;">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Request a Pilot</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="form-success-message" id="formSuccess">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 0.5rem auto; color: var(--success-emerald);">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div style="font-weight: 700; font-size: 1.1rem; color: #065F46;">Pilot Request Received</div>
+            <p style="font-size: 0.95rem; margin-top: 0.35rem; color: #047857;">Our technical team will review your network details and get back to you shortly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">
+            <span class="signal-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </span>
+            Grid<span>Sense</span>
+          </a>
+          <p class="footer-tagline">
+            Low-cost LT distribution monitoring & feeder loss localization for Indian DISCOMs.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div>
+            <div class="footer-col-title">Navigation</div>
+            <ul class="footer-nav">
+              <li><a href="#problem">The Problem</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#why-gridsense">Why GridSense</a></li>
+              <li><a href="#dashboard">Dashboard Preview</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Solution</div>
+            <ul class="footer-nav">
+              <li><a href="#who-its-for">Who It's For</a></li>
+              <li><a href="#impact">Impact</a></li>
+              <li><a href="#about">About GridSense</a></li>
+              <li><a href="#contact">Request a Pilot</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 GridSense. All rights reserved.
+        </div>
+
+        <!-- Micro-disclaimer as specified -->
+        <div class="footer-disclaimer">
+          Prototype-stage technology
+        </div>
+
+        <!-- Contact email placeholder -->
+        <div>
+          <!-- Placeholder contact email per master prompt spec -->
+          <a href="mailto:contact@gridsense.in" style="color: var(--text-light-secondary);">contact@gridsense.in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
