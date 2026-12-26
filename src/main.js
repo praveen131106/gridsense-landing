@@ -11,7 +11,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const bg3dCanvas = document.getElementById('bg3dCanvas');
   let fullWorldScene = null;
   if (bg3dCanvas) {
-    fullWorldScene = new FullWorld3DScene(bg3dCanvas);
+    // Without WebGL the constructor throws. Before this check, that stopped the
+    // menu, dashboard and form below from working too.
+    try {
+      fullWorldScene = new FullWorld3DScene(bg3dCanvas);
+    } catch (err) {
+      console.warn('3D background is off:', err.message);
+      bg3dCanvas.style.display = 'none';
+    }
   }
 
   // 2. Initialize Dedicated 3D Interactive Inspector in System Visualization Section
@@ -20,13 +27,21 @@ document.addEventListener('DOMContentLoaded', () => {
   let hudController = null;
 
   if (grid3dContainer) {
-    gridInspectorScene = new GridScene(grid3dContainer, (nodeData) => {
-      if (hudController) {
-        hudController.updateTelemetry(nodeData);
-      }
-    });
+    try {
+      gridInspectorScene = new GridScene(grid3dContainer, (nodeData) => {
+        if (hudController) {
+          hudController.updateTelemetry(nodeData);
+        }
+      });
 
-    hudController = attach3DHUD(document.body, gridInspectorScene);
+      hudController = attach3DHUD(document.body, gridInspectorScene);
+    } catch (err) {
+      console.warn('3D inspector is off:', err.message);
+      const note = document.createElement('p');
+      note.textContent = 'The 3D view needs WebGL, which this browser does not provide.';
+      note.style.padding = '2rem';
+      grid3dContainer.replaceChildren(note);
+    }
   }
 
   // 3. Mobile Menu Drawer Toggle
